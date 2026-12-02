@@ -260,13 +260,82 @@ ul.task-list input[type="checkbox"] {
   position: relative;
 }
 
-// Contact Grid
+// About page
+
+.about-hero {
+  display: grid;
+  align-items: center;
+  grid-template-areas: "title" "portrait" "intro";
+  row-gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 1rem;
+  background: var(--global-card-bg-color);
+  background: color-mix(in srgb, var(--global-theme-color) 5%, var(--global-card-bg-color));
+
+  .post-header {
+    grid-area: title;
+  }
+
+  .post-title {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 650;
+    line-height: 1.08;
+  }
+
+  .desc {
+    margin-bottom: 0;
+  }
+
+  .about-portrait {
+    grid-area: portrait;
+    width: 100%;
+    max-width: 9rem;
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      border-radius: 0.75rem;
+    }
+  }
+
+  .about-intro {
+    grid-area: intro;
+    max-width: 64ch;
+    line-height: 1.65;
+  }
+}
+
+@media (min-width: 768px) {
+  .about-hero-with-portrait {
+    grid-template-areas: "title portrait" "intro portrait";
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1.5rem, 5vw, 4rem);
+
+    .about-portrait {
+      max-width: none;
+    }
+
+    .about-intro {
+      align-self: start;
+    }
+  }
+
+  .about-hero-portrait-left {
+    grid-template-areas: "portrait title" "portrait intro";
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+}
 
 .contact-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin: 24px 0;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
   align-items: center;
 }
 
@@ -274,22 +343,21 @@ ul.task-list input[type="checkbox"] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--global-border-color);
-  border-radius: 6px;
+  border-radius: 999px;
   background-color: var(--global-bg-color);
   color: var(--global-text-color);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
-  transition: all 0.2s ease;
   white-space: nowrap;
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     border-color: var(--global-theme-color);
     color: var(--global-theme-color);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-decoration: none;
   }
 
   i {
@@ -297,21 +365,30 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-.research-interests {
-  clear: both;
-  padding-top: 0.75rem;
-  margin-bottom: 2rem;
+.about-section {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+
+  > h2 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+
+    a {
+      color: inherit;
+    }
+  }
 }
 
 .research-topics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1.25rem 1.5rem;
-  margin-top: 1rem;
+  gap: 1rem;
 
   > div {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--global-divider-color);
+    padding: 1.25rem;
+    border: 1px solid var(--global-divider-color);
+    border-top: 2px solid var(--global-theme-color);
+    border-radius: 0.75rem;
+    background-color: var(--global-card-bg-color);
   }
 
   h3 {
@@ -321,5 +398,6 @@ ul.task-list input[type="checkbox"] {
 
   p {
     margin-bottom: 0;
+    line-height: 1.6;
   }
 }
