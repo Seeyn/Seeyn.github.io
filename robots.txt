@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://seeyn.github.io//sitemap.xml
+Sitemap: https://seeyn.github.io/sitemap.xml
