@@ -23,7 +23,7 @@ latest_posts:
 
 ---
 
-<div id="bio-typewriter"></div>
+I am a PhD student at the University of Illinois Urbana-Champaign, advised by [Dong Wang](https://www.wangdong.org/). My research interests include the safety of multimodal AI agents and privacy in generative models.
 
 <div class="contact-grid">
   <a class="contact-btn" href="mailto:zelin3@illinois.edu">
@@ -39,3 +39,17 @@ latest_posts:
     <i class="fas fa-book-open"></i> OpenReview
   </a>
 </div>
+
+<section class="research-interests" aria-labelledby="research-interests">
+  <h2 id="research-interests">Research Interests</h2>
+  <div class="research-topics">
+    <div>
+      <h3>Safety of Multimodal AI Agents</h3>
+      <p>I am interested in how multimodal agents can safely assist people in everyday settings. One direction I would like to explore is how agents can provide safe assistance using live video from the user's perspective.</p>
+    </div>
+    <div>
+      <h3>Privacy in Generative Models</h3>
+      <p>I study how to protect people from unauthorized generation of their likeness and evaluate whether image privacy protections hold up after restoration.</p>
+    </div>
+  </div>
+</section>
