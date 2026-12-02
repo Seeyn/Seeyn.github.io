@@ -30,6 +30,43 @@ research_interests:
   - title: Privacy in Generative Models
     description: >-
       I study how to protect people from unauthorized generation of their likeness and evaluate whether image privacy protections hold up after restoration.
+
+education:
+  - institution: University of Illinois Urbana-Champaign
+    logo: /assets/img/illinois-block-i.svg
+    degree: Ph.D. in Informatics
+    period: Aug. 2024 – Present
+    advisor: Dong Wang
+    advisor_url: https://www.wangdong.org/
+  - institution: Southern University of Science and Technology (SUSTech)
+    logo: /assets/img/sustech-emblem.png
+    degree: M.S. in Electronic Science and Technology
+    period: 2021 – 2024
+  - institution: Southern University of Science and Technology (SUSTech)
+    logo: /assets/img/sustech-emblem.png
+    degree: B.S. in Computer Science
+    period: 2017 – 2021
+
+industry_experience:
+  - organization: Sony R&D Center
+    short_name: Sony
+    role: Research Intern
+    period: Apr. 2021 – Aug. 2021
+    location: Shenzhen, China
+    description: Developed and evaluated zero-reference low-light image enhancement methods for object detection under challenging illumination.
+
+academic_service:
+  - role: Conference Reviewer
+    venues:
+      - CVPR
+      - ICCV
+      - ICML
+      - BMVC
+      - ACM Multimedia
+      - AAAI
+  - role: Journal Reviewer
+    venues:
+      - Big Data
 ---
 
 I am a PhD student at the University of Illinois Urbana-Champaign, advised by [Dong Wang](https://www.wangdong.org/). My research interests include the safety of multimodal AI agents and privacy in generative models.

@@ -79,6 +79,71 @@ layout: default
       </section>
     {% endif %}
 
+    <div class="about-background">
+      {% if page.education %}
+        <section class="about-section" aria-labelledby="education">
+          <h2 id="education">Education</h2>
+          <ul class="education-list" role="list">
+            {% for entry in page.education %}
+              <li>
+                {% if entry.logo %}
+                  <span class="education-logo">
+                    <img src="{{ entry.logo | relative_url }}" alt="" width="36" height="36" loading="lazy">
+                  </span>
+                {% endif %}
+                <div class="background-entry">
+                  <h3>{{ entry.degree }}</h3>
+                  <span class="background-period">{{ entry.period }}</span>
+                  <p>{{ entry.institution }}</p>
+                  {% if entry.advisor %}
+                    <p>Advisor: <a href="{{ entry.advisor_url }}">{{ entry.advisor }}</a></p>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+    </div>
+
+    {% if page.academic_service %}
+      <section class="about-section academic-service" aria-labelledby="academic-service">
+        <h2 id="academic-service">Service</h2>
+        {% for group in page.academic_service %}
+          <div class="reviewing">
+            <h3>{{ group.role }}</h3>
+            <ul class="reviewing-venues" role="list">
+              {% for venue in group.venues %}
+                <li>{{ venue }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if page.industry_experience %}
+      <section class="about-section experience" aria-labelledby="industry-experience">
+        <h2 id="industry-experience">Experience</h2>
+        <ul class="experience-list" role="list">
+          {% for entry in page.industry_experience %}
+            <li class="experience-item">
+              <span class="experience-mark" aria-hidden="true">{{ entry.short_name }}</span>
+              <div class="background-entry">
+                <h3>{{ entry.role }}</h3>
+                <span class="background-period">{{ entry.period }}</span>
+                <p>{{ entry.organization }} · {{ entry.location }}</p>
+                <ul class="experience-details">
+                  <li>{{ entry.description }}</li>
+                </ul>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
     <!-- Social -->
     {% if page.social %}
       <div class="social">
