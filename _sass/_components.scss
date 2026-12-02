@@ -270,19 +270,10 @@ ul.task-list input[type="checkbox"] {
 .about-page {
   font-size: clamp(1.0625rem, 0.96rem + 0.35vw, 1.1875rem);
   line-height: 1.6;
-
-  .news th,
-  .news td {
-    font-size: inherit;
-  }
-
-  .publications .title {
-    font-size: 1.125em;
-  }
 }
 
 .about-hero {
-  --portrait-width: clamp(14rem, 22vw, 19rem);
+  --portrait-width: clamp(9.5rem, 28vw, 14rem);
   display: grid;
   align-items: center;
   grid-template-areas: "title" "portrait" "intro";
@@ -312,7 +303,7 @@ ul.task-list input[type="checkbox"] {
   .about-portrait {
     grid-area: portrait;
     width: 100%;
-    max-width: 11rem;
+    max-width: 9.5rem;
 
     figure {
       margin: 0;
@@ -487,10 +478,110 @@ ul.task-list input[type="checkbox"] {
   font-variant-numeric: tabular-nums;
 }
 
+.about-news > h2,
+.about-selected-papers > h2,
 .academic-service > h2,
 .experience > h2 {
   padding-inline-start: 0.75rem;
   border-inline-start: 3px solid var(--global-theme-color);
+}
+
+.about-news {
+  .table-responsive {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.75rem;
+    background: var(--global-card-bg-color);
+  }
+
+  .table {
+    margin: 0;
+
+    th,
+    td {
+      padding: 0.75rem clamp(0.625rem, 2vw, 1.25rem);
+      vertical-align: baseline;
+    }
+
+    th {
+      color: var(--global-theme-color);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td {
+      font-size: inherit;
+    }
+
+    tr + tr {
+      border-top: 1px solid var(--global-divider-color);
+    }
+  }
+}
+
+.about-selected-papers .publications {
+  margin-top: 0;
+
+  ol.bibliography {
+    display: grid;
+    gap: 1rem;
+
+    @media (min-width: 992px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    > li {
+      min-width: 0;
+      margin-bottom: 0;
+      padding: clamp(1rem, 2vw, 1.5rem);
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.75rem;
+      background: var(--global-card-bg-color);
+
+      > .row {
+        margin: 0;
+
+        > [id] {
+          flex: 1 1 0;
+          min-width: 0;
+          max-width: 100%;
+          padding: 0;
+        }
+
+        > .abbr:empty {
+          display: none;
+        }
+      }
+
+      .title {
+        margin-bottom: 0.5rem;
+        font-size: 1.125em;
+        font-weight: 650;
+        line-height: 1.35;
+      }
+
+      .author,
+      .periodical {
+        font-size: 0.9375rem;
+      }
+
+      .periodical em {
+        font-weight: 600;
+      }
+
+      .links a.btn {
+        padding-inline: 0.75rem;
+        border-color: var(--global-divider-color);
+        border-radius: 0.5rem;
+
+        &:hover,
+        &:focus-visible {
+          border-color: var(--global-theme-color);
+          color: var(--global-theme-color);
+        }
+      }
+    }
+  }
 }
 
 .experience-item {
