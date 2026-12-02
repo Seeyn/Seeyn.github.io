@@ -29,7 +29,7 @@ research_interests:
       One direction I would like to explore is how agents can provide safe assistance using live video from the user's perspective.
   - title: Privacy in Generative Models
     description: >-
-      I study how to protect people from unauthorized generation of their likeness and evaluate whether image privacy protections hold up after restoration.
+      I study how generative models learn and reproduce personal information, and how to give people meaningful control over how their data and likeness are used.
 
 education:
   - institution: University of Illinois Urbana-Champaign
