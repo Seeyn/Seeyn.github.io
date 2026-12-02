@@ -24,7 +24,7 @@ layout: default
             {% assign profile_image_class = 'img-fluid' %}
           {% endif %}
           {%- capture sizes -%}
-            (min-width: 768px) 224px, 144px
+            (min-width: 768px) clamp(224px, 22vw, 304px), 176px
           {%- endcapture -%}
           {%
             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.alt
@@ -88,7 +88,7 @@ layout: default
               <li>
                 {% if entry.logo %}
                   <span class="education-logo">
-                    <img src="{{ entry.logo | relative_url }}" alt="" width="36" height="36" loading="lazy">
+                    <img src="{{ entry.logo | relative_url }}" alt="" width="48" height="48" loading="lazy">
                   </span>
                 {% endif %}
                 <div class="background-entry">

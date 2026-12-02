@@ -262,7 +262,27 @@ ul.task-list input[type="checkbox"] {
 
 // About page
 
+.container.about-container {
+  max-width: 96rem;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+.about-page {
+  font-size: clamp(1.0625rem, 0.96rem + 0.35vw, 1.1875rem);
+  line-height: 1.6;
+
+  .news th,
+  .news td {
+    font-size: inherit;
+  }
+
+  .publications .title {
+    font-size: 1.125em;
+  }
+}
+
 .about-hero {
+  --portrait-width: clamp(14rem, 22vw, 19rem);
   display: grid;
   align-items: center;
   grid-template-areas: "title" "portrait" "intro";
@@ -286,12 +306,13 @@ ul.task-list input[type="checkbox"] {
 
   .desc {
     margin-bottom: 0;
+    font-size: 1.05em;
   }
 
   .about-portrait {
     grid-area: portrait;
     width: 100%;
-    max-width: 9rem;
+    max-width: 11rem;
 
     figure {
       margin: 0;
@@ -304,7 +325,8 @@ ul.task-list input[type="checkbox"] {
 
   .about-intro {
     grid-area: intro;
-    max-width: 64ch;
+    max-width: 72ch;
+    font-size: 1.05em;
     line-height: 1.65;
   }
 }
@@ -312,7 +334,7 @@ ul.task-list input[type="checkbox"] {
 @media (min-width: 768px) {
   .about-hero-with-portrait {
     grid-template-areas: "title portrait" "intro portrait";
-    grid-template-columns: minmax(0, 1fr) 14rem;
+    grid-template-columns: minmax(0, 1fr) var(--portrait-width);
     grid-template-rows: auto 1fr;
     column-gap: clamp(1.5rem, 5vw, 4rem);
 
@@ -327,7 +349,7 @@ ul.task-list input[type="checkbox"] {
 
   .about-hero-portrait-left {
     grid-template-areas: "portrait title" "portrait intro";
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: var(--portrait-width) minmax(0, 1fr);
   }
 }
 
@@ -349,7 +371,7 @@ ul.task-list input[type="checkbox"] {
   background-color: var(--global-bg-color);
   color: var(--global-text-color);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
 
@@ -370,6 +392,7 @@ ul.task-list input[type="checkbox"] {
 
   > h2 {
     margin-bottom: 1rem;
+    font-size: clamp(1.625rem, 2.25vw, 2.125rem);
     font-weight: 600;
 
     a {
@@ -384,7 +407,7 @@ ul.task-list input[type="checkbox"] {
   gap: 1rem;
 
   > div {
-    padding: 1.25rem;
+    padding: clamp(1.25rem, 2vw, 1.75rem);
     border: 1px solid var(--global-divider-color);
     border-top: 2px solid var(--global-theme-color);
     border-radius: 0.75rem;
@@ -392,7 +415,7 @@ ul.task-list input[type="checkbox"] {
   }
 
   h3 {
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     font-weight: 600;
   }
 
@@ -405,7 +428,7 @@ ul.task-list input[type="checkbox"] {
 .about-background {
   h3 {
     margin: 0;
-    font-size: 1.0625rem;
+    font-size: 1.1875rem;
     font-weight: 600;
   }
 }
@@ -430,7 +453,7 @@ ul.task-list input[type="checkbox"] {
 }
 
 .education-logo {
-  flex: 0 0 3.25rem;
+  flex: 0 0 4rem;
   display: grid;
   place-items: center;
   aspect-ratio: 1;
